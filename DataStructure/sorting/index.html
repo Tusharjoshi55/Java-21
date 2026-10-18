@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Favorite Person In The World 💖</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Dancing+Script:wght@600;700&family=Nunito:wght@400;600;700;800&family=Sacramento&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        lovePink: '#FFB6C1',
+                        loveRose: '#FF69B4',
+                        loveDeep: '#FF1493',
+                        loveSoft: '#FFF0F5',
+                        lovePurple: '#E6E6FA',
+                        loveGold: '#FFD700'
+                    },
+                    fontFamily: {
+                        sacramento: ['Sacramento', 'cursive'],
+                        dancing: ['Dancing Script', 'cursive'],
+                        caveat: ['Caveat', 'cursive'],
+                        nunito: ['Nunito', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Keyframe Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(2deg); }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(255, 105, 180, 0.4), 0 0 40px rgba(255, 182, 193, 0.2); }
+            50% { box-shadow: 0 0 35px rgba(255, 105, 180, 0.8), 0 0 60px rgba(255, 182, 193, 0.5); }
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+            20% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+
+        @keyframes audioBar {
+            0%, 100% { height: 6px; }
+            50% { height: 24px; }
+        }
+
+        .animate-float-slow {
+            animation: float 5s ease-in-out infinite;
+        }
+
+        .animate-pulse-glow {
+            animation: pulseGlow 3s infinite;
+        }
+
+        .audio-bar-playing {
+            animation: audioBar 0.8s ease-in-out infinite;
+        }
+
+        /* Glassmorphism Styles */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.15);
+        }
+
+        /* 3D Flip Card Styles */
+        .flip-card {
+            perspective: 1000px;
+        }
+
+        .flip-card-inner {
+            transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+
+        .flip-card:hover .flip-card-inner, .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFF0F5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #FFB6C1;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FF69B4;
+        }
+
+        /* Ambient floating elements container */
+        #ambient-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .floating-heart-bg {
+            position: absolute;
+            color: rgba(255, 105, 180, 0.35);
+            animation: floatUp linear infinite;
+        }
+    </style>
+</head>
+<body class="font-nunito bg-gradient-to-br from-pink-100 via-purple-50 to-rose-100 min-h-screen text-gray-800 relative overflow-x-hidden selection:bg-pink-300 selection:text-white">
+
+    <!-- Ambient Floating Hearts Background -->
+    <div id="ambient-container"></div>
+
+    <!-- Floating Quick Access Settings Button -->
+    <button onclick="toggleConfigDrawer()" class="fixed top-4 right-4 z-40 bg-white/90 hover:bg-white text-pink-600 px-4 py-2.5 rounded-full shadow-lg border border-pink-200 backdrop-blur-md flex items-center gap-2 font-bold text-xs sm:text-sm hover:scale-105 active:scale-95 transition-all group">
+        <i class="fa-solid fa-sliders text-pink-500 group-hover:rotate-180 transition-transform duration-500"></i>
+        <span>Customize Page</span>
+    </button>
+
+    <!-- MAIN PAGE WRAPPER -->
+    <div class="relative z-10 max-w-4xl mx-auto px-4 py-8 md:py-12 flex flex-col items-center gap-10 md:gap-14">
+
+        <!-- HEADER SECTION -->
+        <header class="text-center space-y-3 animate-float-slow">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card text-pink-600 font-bold text-sm tracking-wide shadow-sm border border-pink-200">
+                <i class="fa-solid fa-heart text-pink-500 animate-pulse"></i>
+                <span id="display-header-badge">A Special Gift Just For You</span>
+                <i class="fa-solid fa-heart text-pink-500 animate-pulse"></i>
+            </div>
+            <h1 id="display-title" class="font-sacramento text-5xl sm:text-7xl md:text-8xl text-pink-600 font-extrabold drop-shadow-sm tracking-wide">
+                To My Favorite Person 💕
+            </h1>
+            <p id="display-quote" class="font-caveat text-xl sm:text-2xl md:text-3xl text-pink-500 max-w-xl mx-auto font-medium leading-relaxed">
+                "In a world full of standard moments, you are my favorite miracle."
+            </p>
+        </header>
+
+        <!-- MAIN PROFILE PHOTO FRAME -->
+        <section class="w-full flex flex-col items-center">
+            <div class="relative group">
+                <!-- Glowing Backdrop Aura -->
+                <div class="absolute -inset-2 bg-gradient-to-r from-pink-400 via-rose-300 to-purple-400 rounded-full blur-xl opacity-70 group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-pulse-glow"></div>
+                
+                <!-- Frame Container -->
+                <div class="relative w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80 rounded-full p-3 glass-card flex items-center justify-center shadow-2xl border-4 border-white/80">
+                    <div class="w-full h-full rounded-full overflow-hidden relative border-2 border-pink-200">
+                        <img id="profile-img" 
+                             src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80" 
+                             alt="My Beloved" 
+                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                             onerror="this.src='https://placehold.co/600x600/FFB6C1/FFFFFF?text=My+Love+❤️'">
+                        
+                        <!-- Overlay Quick Edit Button -->
+                        <button onclick="toggleConfigDrawer()" class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center text-white text-xs font-semibold gap-1 backdrop-blur-xs">
+                            <i class="fa-solid fa-pen-to-square text-2xl"></i>
+                            <span>Change Photo / Details</span>
+                        </button>
+                    </div>
+
+                    <!-- Cute Floating Badges -->
+                    <div class="absolute -bottom-2 -right-2 bg-white text-pink-500 rounded-full p-3 shadow-lg border border-pink-100 text-xl animate-bounce">
+                        💖
+                    </div>
+                    <div class="absolute -top-1 -left-1 bg-white text-pink-500 rounded-full p-2.5 shadow-lg border border-pink-100 text-lg">
+                        ✨
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lover Name Tag -->
+            <div class="mt-6 text-center space-y-1">
+                <div class="flex items-center justify-center gap-2">
+                    <h2 id="lover-name" class="font-dancing text-3xl sm:text-4xl text-gray-800 font-bold">My Sweetheart</h2>
+                    <button onclick="toggleConfigDrawer()" class="text-xs text-pink-400 hover:text-pink-600 transition-colors p-1" title="Customize Data">
+                        <i class="fa-solid fa-sliders"></i>
+                    </button>
+                </div>
+                <p id="display-subtitle" class="text-xs sm:text-sm text-pink-400 font-semibold tracking-wider uppercase">Forever & Always</p>
+            </div>
+        </section>
+
+        <!-- AUDIO MUSIC PLAYER WIDGET -->
+        <section class="w-full max-w-md">
+            <div class="glass-card rounded-3xl p-5 shadow-xl border border-white/80 space-y-4 relative overflow-hidden">
+                <!-- Visualizer Equalizer Bars -->
+                <div id="visualizer-container" class="absolute top-4 right-5 flex items-end gap-1 h-6 opacity-60">
+                    <div class="w-1 bg-pink-400 rounded-full h-2 transition-all duration-300 visualizer-bar"></div>
+                    <div class="w-1 bg-pink-500 rounded-full h-3 transition-all duration-300 visualizer-bar"></div>
+                    <div class="w-1 bg-rose-400 rounded-full h-1 transition-all duration-300 visualizer-bar"></div>
+                    <div class="w-1 bg-pink-400 rounded-full h-4 transition-all duration-300 visualizer-bar"></div>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <!-- Audio Vinyl / Art Disk -->
+                    <div id="disk-icon" class="w-14 h-14 rounded-full bg-gradient-to-tr from-pink-400 to-rose-300 flex items-center justify-center text-white text-xl shadow-md border-2 border-white transition-transform duration-1000">
+                        <i class="fa-solid fa-compact-disc text-2xl"></i>
+                    </div>
+
+                    <!-- Song Info -->
+                    <div class="flex-1 overflow-hidden pr-8">
+                        <h3 id="song-title" class="font-bold text-gray-800 text-sm sm:text-base truncate">Sweet Romantic Melody</h3>
+                        <p id="song-artist" class="text-xs text-pink-500 font-medium truncate">A Special Tune For You 💕</p>
+                    </div>
+                </div>
+
+                <!-- Custom Audio Element -->
+                <audio id="bg-audio" loop>
+                    <source id="audio-source" src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=lofi-study-112191.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+
+                <!-- Custom Controls -->
+                <div class="space-y-2 pt-1">
+                    <!-- Progress Bar -->
+                    <div class="w-full bg-pink-100 rounded-full h-1.5 cursor-pointer" id="progress-container" onclick="setAudioProgress(event)">
+                        <div id="progress-bar" class="bg-gradient-to-r from-pink-400 to-rose-500 h-1.5 rounded-full w-0 transition-all duration-200"></div>
+                    </div>
+
+                    <div class="flex items-center justify-between text-xs text-pink-400 font-medium px-1">
+                        <span id="current-time">0:00</span>
+                        <span id="duration-time">0:00</span>
+                    </div>
+
+                    <!-- Play Buttons & Volume Slider -->
+                    <div class="flex items-center justify-between pt-1">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-volume-high text-xs text-pink-400"></i>
+                            <input type="range" id="volume-slider" min="0" max="1" step="0.05" value="0.7" oninput="changeVolume(this.value)" class="w-16 sm:w-20 accent-pink-500 h-1 rounded-lg cursor-pointer">
+                        </div>
+
+                        <button id="play-btn" onclick="toggleAudio()" class="w-12 h-12 rounded-full bg-gradient-to-r from-pink-500 to-rose-400 text-white flex items-center justify-center shadow-lg hover:scale-105 active:scale-95 transition-transform">
+                            <i class="fa-solid fa-play text-lg ml-0.5"></i>
+                        </button>
+
+                        <button onclick="toggleConfigDrawer()" class="text-xs text-pink-400 hover:text-pink-600 font-medium flex items-center gap-1">
+                            <i class="fa-solid fa-music"></i>
+                            <span>Change Song</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE COUNTER / TIME TOGETHER WIDGET -->
+        <section class="w-full max-w-2xl glass-card rounded-3xl p-6 shadow-xl border border-white/80 text-center space-y-4">
+            <h3 class="font-dancing text-2xl sm:text-3xl text-pink-600 font-bold flex items-center justify-center gap-2">
+                <span>⏱️</span>
+                <span>Our Journey Together</span>
+                <span>⏱️</span>
+            </h3>
+            
+            <p class="text-xs sm:text-sm text-gray-600 font-medium">Every single second with you is my absolute favorite blessing.</p>
+
+            <!-- Counter Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                <div class="bg-white/80 rounded-2xl p-3 border border-pink-100 shadow-sm flex flex-col items-center">
+                    <span id="days-count" class="font-bold text-2xl sm:text-3xl text-pink-600">0</span>
+                    <span class="text-xs text-gray-500 font-semibold uppercase tracking-wider mt-1">Days</span>
+                </div>
+                <div class="bg-white/80 rounded-2xl p-3 border border-pink-100 shadow-sm flex flex-col items-center">
+                    <span id="hours-count" class="font-bold text-2xl sm:text-3xl text-pink-500">0</span>
+                    <span class="text-xs text-gray-500 font-semibold uppercase tracking-wider mt-1">Hours</span>
+                </div>
+                <div class="bg-white/80 rounded-2xl p-3 border border-pink-100 shadow-sm flex flex-col items-center">
+                    <span id="minutes-count" class="font-bold text-2xl sm:text-3xl text-pink-500">0</span>
+                    <span class="text-xs text-gray-500 font-semibold uppercase tracking-wider mt-1">Minutes</span>
+                </div>
+                <div class="bg-white/80 rounded-2xl p-3 border border-pink-100 shadow-sm flex flex-col items-center">
+                    <span id="seconds-count" class="font-bold text-2xl sm:text-3xl text-pink-400 animate-pulse">0</span>
+                    <span class="text-xs text-gray-500 font-semibold uppercase tracking-wider mt-1">Seconds</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE "LOVE METER" & HUG COUNTER BUTTON -->
+        <section class="w-full max-w-md text-center space-y-4">
+            <div class="glass-card rounded-3xl p-6 shadow-xl border border-white/80 space-y-4">
+                <h3 class="font-dancing text-3xl text-pink-600 font-bold">Love & Hug Meter 💖</h3>
+                <p class="text-xs sm:text-sm text-gray-600">Tap the button to send virtually unlimited hugs and warm love particles!</p>
+
+                <div class="flex flex-col items-center gap-3">
+                    <button id="hug-btn" onclick="sendLoveBurst()" class="group relative px-8 py-4 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-red-400 text-white font-bold text-lg shadow-lg hover:shadow-pink-300/50 hover:scale-105 active:scale-95 transition-all duration-300 flex items-center gap-3 overflow-hidden">
+                        <span class="absolute inset-0 w-full h-full bg-white/20 transform -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></span>
+                        <i class="fa-solid fa-heart text-2xl animate-bounce"></i>
+                        <span>Send You A Big Hug!</span>
+                    </button>
+
+                    <div class="flex items-center gap-2 text-pink-600 font-bold text-sm bg-white/80 px-4 py-1.5 rounded-full border border-pink-200 shadow-xs">
+                        <span>Total Hugs Sent:</span>
+                        <span id="hug-counter" class="text-lg font-extrabold text-pink-600">1000</span>
+                        <span>🤗</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- REASONS WHY I LOVE YOU (INTERACTIVE FLIP CARDS) -->
+        <section class="w-full space-y-6">
+            <div class="text-center space-y-2">
+                <h2 class="font-sacramento text-5xl text-pink-600 font-bold">Little Reasons Why I Love You</h2>
+                <p class="text-xs sm:text-sm text-pink-400 font-semibold uppercase tracking-wider">Hover or Tap Each Card To Flip 💌</p>
+            </div>
+
+            <!-- Dynamic Card Container -->
+            <div id="cards-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
+                <!-- Cards generated dynamically via JavaScript -->
+            </div>
+        </section>
+
+        <!-- SECRET MESSAGE ENVELOPE TRIGGER -->
+        <section class="w-full max-w-lg text-center pt-4">
+            <div class="glass-card rounded-3xl p-8 shadow-2xl border border-white/80 space-y-4">
+                <div class="text-4xl animate-bounce">✉️</div>
+                <h3 class="font-sacramento text-4xl text-pink-600 font-bold">Open When You Miss Me</h3>
+                <p class="text-xs sm:text-sm text-gray-600">I wrote a special secret letter sealed with a kiss just for your heart.</p>
+
+                <button onclick="openEnvelopeModal()" class="mt-2 px-6 py-3 rounded-full bg-gradient-to-r from-pink-500 to-rose-400 text-white font-bold text-sm shadow-md hover:scale-105 active:scale-95 transition-transform flex items-center justify-center gap-2 mx-auto">
+                    <i class="fa-solid fa-envelope-open-text"></i>
+                    <span>Unseal My Secret Letter</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="text-center pt-6 pb-4 space-y-2 text-xs text-pink-400 font-medium">
+            <p class="flex items-center justify-center gap-1">
+                Made with <i class="fa-solid fa-heart text-red-500 animate-pulse"></i> by <span id="display-sender-name">Your Love</span>.
+            </p>
+            <p>© Forever Yours • Endless Love & Happiness</p>
+        </footer>
+
+    </div>
+
+    <!-- SECRET LETTER MODAL -->
+    <div id="envelope-modal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm hidden flex items-center justify-center p-4 transition-opacity duration-300">
+        <div class="relative w-full max-w-lg bg-pink-50 rounded-3xl p-6 sm:p-8 shadow-2xl border-2 border-pink-200 space-y-5 transform transition-all scale-95 opacity-0" id="modal-content">
+            <!-- Close Button -->
+            <button onclick="closeEnvelopeModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-pink-200 hover:bg-pink-300 text-pink-700 flex items-center justify-center font-bold transition-colors">
+                ✕
+            </button>
+
+            <!-- Letter Content -->
+            <div class="text-center space-y-2">
+                <span class="text-4xl">💌</span>
+                <h3 class="font-sacramento text-4xl text-pink-600 font-bold">My Dearest Love,</h3>
+            </div>
+
+            <div id="display-letter-content" class="bg-white/90 p-5 rounded-2xl border border-pink-100 shadow-inner font-caveat text-xl sm:text-2xl text-gray-700 leading-relaxed max-h-72 overflow-y-auto space-y-3 whitespace-pre-line">
+                <!-- Populated via Javascript -->
+            </div>
+
+            <div class="flex items-center justify-between border-t border-pink-200 pt-3">
+                <span id="display-letter-sender" class="font-dancing text-2xl text-pink-600 font-bold">Yours always ❤️</span>
+                <button onclick="triggerLoveRain()" class="px-5 py-2.5 rounded-full bg-pink-500 hover:bg-pink-600 text-white font-bold text-xs uppercase tracking-wider shadow-md transition-all flex items-center justify-center gap-2">
+                    <span>Send Me A Kiss 😘</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ========================================================= -->
+    <!-- CENTRALIZED DATA & CUSTOMIZATION CONFIGURATION DRAWER     -->
+    <!-- ========================================================= -->
+    <div id="config-drawer" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm hidden transition-opacity duration-300">
+        <div class="absolute right-0 top-0 bottom-0 w-full max-w-xl bg-white/95 backdrop-blur-md p-6 overflow-y-auto shadow-2xl border-l border-pink-200 flex flex-col justify-between transform translate-x-full transition-transform duration-300" id="drawer-content">
+            
+            <div class="space-y-6">
+                <!-- Drawer Header -->
+                <div class="flex items-center justify-between pb-4 border-b border-pink-100">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-sliders text-2xl text-pink-500"></i>
+                        <div>
+                            <h2 class="font-bold text-lg text-gray-800">Customization Panel</h2>
+                            <p class="text-xs text-pink-500 font-medium">Personalize everything in one easy place</p>
+                        </div>
+                    </div>
+                    <button onclick="toggleConfigDrawer()" class="w-8 h-8 rounded-full bg-pink-100 hover:bg-pink-200 text-pink-600 flex items-center justify-center font-bold text-sm">
+                        ✕
+                    </button>
+                </div>
+
+                <!-- FORM FIELD SECTIONS -->
+                <form id="config-form" onsubmit="saveAndApplyConfig(event)" class="space-y-6">
+                    
+                    <!-- 1. Names & Headers -->
+                    <div class="space-y-3">
+                        <h3 class="font-bold text-xs uppercase tracking-wider text-pink-600 flex items-center gap-1.5">
+                            <i class="fa-solid fa-user-heart"></i>
+                            <span>Names & Titles</span>
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-600 mb-1">Recipient Name</label>
+                                <input type="text" id="cfg-lover-name" class="w-full text-xs p-2.5 rounded-xl border border-pink-200 focus:outline-none focus:ring-2 focus:ring-pink-400">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-600 mb-1">Your Name (Sender)</label>
+                                <input type="text" id="cfg-sender-name" class="w-full text-xs p-2.5 rounded-xl border border-pink-200 focus:outline-none focus:ring-2 focus:ring-pink-400">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-600 mb-1">Main Header Title</label>
+                            <input type="text" id="cfg-title" class="w-full text-xs p-2.5 rounded-xl border border-pink-200 focus:outline-none focus:ring-2 focus:ring-pink-400">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-600 mb-1">Subtitle Quote</label>
+                            <input type="text" id="cfg-quote" class="w-full text-xs p-2.5 rounded-xl border border-pink-200 focus:outline-none focus:ring-2 focus:ring-pink-400">
+                        </div>
+                    </div>
+
+                    <!-- 2. Photo Settings -->
+                    <div class="space-y-3 pt-2 border-t border-pink-100">
+                        <h3 class="font-bold text-xs uppercase tracking-wider text-pink-600 flex items-center gap-1.5">
+                            <i class="fa-solid fa-image"></i>
+                            <span>Love Photo / Image</span>
+                        </h3>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-600 mb-1">Image URL</label>
+                            <input type="url" id="cfg-photo-url" placeholder="https://..." class="w-full text-xs p-2.5 rounded-xl border border-pink-200 focus:outline-none focus:ring-2 focus:ring-pink-400 mb-2">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-600 mb-1">Or Upload Local Image File</label>
+                            <input type="file" id="cfg-photo-file" accept="image/*" class="w-full text-xs text-gray-500 file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-pink-100 file:text-pink-700 hover:file:bg-pink-200 cursor-pointer">
+                        </div>
+                    </div>
+
+                    <!-- 3. Music Settings -->
+                    <div class="space-y-3 pt-2 border-t border-pink-100">
+                        <h3 class="font-bold text-xs uppercase tracking-wider text-pink-600 flex items-center gap-1.5">
+                            <i class="fa-solid fa-music"></i>
+                            <span>Audio Track & Music</span>
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-600 mb-1">Song Title</label>
+                                <input type="text" id="cfg-song-title" class="w-full text-xs p-2.5 rounded-xl border border-pink-200 focus:outline-none focus:ring-2 focus:ring-pink-400">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-600 mb-1">Artist Name</label>
+                                <input type="text" id="cfg-song-artist" class="w-full text-xs p-2.5 rounded-xl border border-pink-200 focus:outline-none focus:ring-2 focus:ring-pink-400">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-600 mb-1">Audio MP3 URL</label>
+                            <input type="url" id="cfg-audio-url" placeholder="https://..." class="w-full text-xs p-2.5 rounded-xl border border-pink-200 focus:outline-none focus:ring-2 focus:ring-pink-400 mb-2">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-600 mb-1">Or Upload Local MP3 Audio File</label>
+                            <input type="file" id="cfg-audio-file" accept="audio/*" class="w-full text-xs text-gray-500 file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-pink-100 file:text-pink-700 hover:file:bg-pink-200 cursor-pointer">
+                        </div>
+                    </div>
+
+                    <!-- 4. Anniversary Start Date -->
+                    <div class="space-y-3 pt-2 border-t border-pink-100">
+                        <h3 class="font-bold text-xs uppercase tracking-wider text-pink-600 flex items-center gap-1.5">
+                            <i class="fa-regular fa-calendar-heart"></i>
+                            <span>Relationship Start Date</span>
+                        </h3>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-600 mb-1">Anniversary Date</label>
+                            <input type="date" id="cfg-start-date" class="w-full text-xs p-2.5 rounded-xl border border-pink-200 focus:outline-none focus:ring-2 focus:ring-pink-400">
+                        </div>
+                    </div>
+
+                    <!-- 5. Secret Letter Content -->
+                    <div class="space-y-3 pt-2 border-t border-pink-100">
+                        <h3 class="font-bold text-xs uppercase tracking-wider text-pink-600 flex items-center gap-1.5">
+                            <i class="fa-solid fa-envelope-open-text"></i>
+                            <span>Secret Love Letter Content</span>
+                        </h3>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-600 mb-1">Custom Secret Letter Text</label>
+                            <textarea id="cfg-letter-text" rows="4" class="w-full text-xs p-2.5 rounded-xl border border-pink-200 focus:outline-none focus:ring-2 focus:ring-pink-400"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- 6. Flip Cards Management -->
+                    <div class="space-y-3 pt-2 border-t border-pink-100">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-bold text-xs uppercase tracking-wider text-pink-600 flex items-center gap-1.5">
+                                <i class="fa-solid fa-cards"></i>
+                                <span>Love Flip Cards (Reasons Why)</span>
+                            </h3>
+                            <button type="button" onclick="addFlipCardField()" class="text-xs text-pink-500 hover:text-pink-700 font-bold flex items-center gap-1">
+                                <i class="fa-solid fa-plus"></i> Add Card
+                            </button>
+                        </div>
+                        
+                        <div id="cfg-cards-wrapper" class="space-y-3">
+                            <!-- Dynamically generated list of card editors -->
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="pt-4 border-t border-pink-200 flex flex-col gap-2">
+                        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-pink-500 to-rose-500 text-white font-bold text-sm shadow-md hover:scale-[1.01] active:scale-95 transition-transform">
+                            ✨ Save & Apply Changes
+                        </button>
+
+                        <div class="grid grid-cols-2 gap-2 pt-1">
+                            <button type="button" onclick="loadPresetData()" class="py-2 rounded-xl bg-pink-100 hover:bg-pink-200 text-pink-700 font-semibold text-xs transition-colors">
+                                🔄 Load Preset Demo
+                            </button>
+                            <button type="button" onclick="exportConfiguration()" class="py-2 rounded-xl bg-purple-100 hover:bg-purple-200 text-purple-700 font-semibold text-xs transition-colors">
+                                📋 Copy Data JSON
+                            </button>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // --- CENTRAL DEFAULT CONFIGURATION STATE ---
+        let appConfig = {
+            loverName: "My Sweetheart",
+            senderName: "Your Love",
+            mainTitle: "To My Favorite Person 💕",
+            subtitleQuote: '"In a world full of standard moments, you are my favorite miracle."',
+            headerBadge: "A Special Gift Just For You",
+            photoUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80",
+            songTitle: "Sweet Romantic Melody",
+            songArtist: "A Special Tune For You 💕",
+            audioUrl: "https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=lofi-study-112191.mp3",
+            startDate: new Date(Date.now() - 365 * 24 * 60 * 60 * 1000).toISOString().split('T')[0], // 1 year ago default
+            secretLetter: "If you are reading this, I just want to remind you how deeply and profoundly you are loved.\n\nNo matter how far apart we might be or how chaotic the world gets, you are my serene home. Thank you for being my rock, my sunshine, and my favorite laughter partner.\n\nWhenever you feel tired or miss me, close your eyes and remember that my heart beats for you every single moment.",
+            hugCount: 1000,
+            flipCards: [
+                { emoji: "✨", title: "Your Warm Smile", note: "Your smile lit up my darkest days and instantly makes everything feel alright." },
+                { emoji: "🌷", title: "Your Gentle Heart", note: "The kindness and warmth you show to everyone around you inspires me every day." },
+                { emoji: "🌟", title: "How You Make Me Feel", note: "With you, I feel completely safe, truly understood, and endlessly cherished." },
+                { emoji: "🧸", title: "Our Little Laughs", note: "Our inside jokes and silly conversations are my absolute favorite part of the day." },
+                { emoji: "☕", title: "Every Quiet Moment", note: "Even doing absolutely nothing together feels like an extraordinary adventure with you." },
+                { emoji: "♾️", title: "My Today & Forever", note: "I choose you today, tomorrow, and every single day after that without a shadow of doubt." }
+            ]
+        };
+
+        // --- RENDER CONFIGURATION TO UI ---
+        function renderUI() {
+            document.getElementById('lover-name').innerText = appConfig.loverName;
+            document.getElementById('display-sender-name').innerText = appConfig.senderName;
+            document.getElementById('display-title').innerText = appConfig.mainTitle;
+            document.getElementById('display-quote').innerText = appConfig.subtitleQuote;
+            document.getElementById('display-header-badge').innerText = appConfig.headerBadge;
+            document.getElementById('profile-img').src = appConfig.photoUrl;
+
+            // Song UI
+            document.getElementById('song-title').innerText = appConfig.songTitle;
+            document.getElementById('song-artist').innerText = appConfig.songArtist;
+            const audio = document.getElementById('bg-audio');
+            if (audio.src !== appConfig.audioUrl) {
+                audio.src = appConfig.audioUrl;
+            }
+
+            // Letter UI
+            document.getElementById('display-letter-content').innerText = appConfig.secretLetter;
+            document.getElementById('display-letter-sender').innerText = `Yours always, ${appConfig.senderName} ❤️`;
+
+            // Render Flip Cards
+            renderCards();
+        }
+
+        // --- RENDER FLIP CARDS ---
+        function renderCards() {
+            const container = document.getElementById('cards-container');
+            container.innerHTML = '';
+
+            appConfig.flipCards.forEach((card, index) => {
+                const cardEl = document.createElement('div');
+                cardEl.className = 'flip-card h-48 cursor-pointer';
+                cardEl.onclick = function() { this.classList.toggle('flipped'); };
+
+                cardEl.innerHTML = `
+                    <div class="flip-card-inner relative w-full h-full rounded-2xl shadow-md transition-all duration-500">
+                        <div class="flip-card-front absolute inset-0 glass-card rounded-2xl p-5 flex flex-col items-center justify-center text-center gap-2 border border-pink-200">
+                            <span class="text-3xl">${card.emoji || '💖'}</span>
+                            <h4 class="font-bold text-gray-700 text-lg">${card.title}</h4>
+                            <p class="text-xs text-pink-400 font-medium">Click to see secret note</p>
+                        </div>
+                        <div class="flip-card-back absolute inset-0 bg-gradient-to-br from-pink-400 to-rose-400 text-white rounded-2xl p-5 flex flex-col items-center justify-center text-center gap-2 shadow-lg">
+                            <i class="fa-solid fa-quote-left text-pink-200 text-lg"></i>
+                            <p class="font-caveat text-xl sm:text-2xl leading-tight">${card.note}</p>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(cardEl);
+            });
+        }
+
+        // --- POPULATE CONFIG DRAWER FORM ---
+        function populateFormFields() {
+            document.getElementById('cfg-lover-name').value = appConfig.loverName;
+            document.getElementById('cfg-sender-name').value = appConfig.senderName;
+            document.getElementById('cfg-title').value = appConfig.mainTitle;
+            document.getElementById('cfg-quote').value = appConfig.subtitleQuote;
+            document.getElementById('cfg-photo-url').value = appConfig.photoUrl;
+            document.getElementById('cfg-song-title').value = appConfig.songTitle;
+            document.getElementById('cfg-song-artist').value = appConfig.songArtist;
+            document.getElementById('cfg-audio-url').value = appConfig.audioUrl;
+            document.getElementById('cfg-start-date').value = appConfig.startDate;
+            document.getElementById('cfg-letter-text').value = appConfig.secretLetter;
+
+            // Populate Cards Editor
+            const cardsWrapper = document.getElementById('cfg-cards-wrapper');
+            cardsWrapper.innerHTML = '';
+
+            appConfig.flipCards.forEach((card, i) => {
+                const cardRow = document.createElement('div');
+                cardRow.className = 'bg-pink-50/60 p-3 rounded-xl border border-pink-200 space-y-2 relative';
+                cardRow.innerHTML = `
+                    <button type="button" onclick="removeFlipCardField(${i})" class="absolute top-2 right-2 text-pink-400 hover:text-red-500 text-xs font-bold">✕</button>
+                    <div class="flex gap-2">
+                        <input type="text" placeholder="Emoji" value="${card.emoji || '💖'}" class="w-12 text-xs p-1.5 rounded-lg border border-pink-200 text-center card-emoji-input">
+                        <input type="text" placeholder="Card Title" value="${card.title}" class="flex-1 text-xs p-1.5 rounded-lg border border-pink-200 card-title-input">
+                    </div>
+                    <textarea placeholder="Secret Note Message" class="w-full text-xs p-1.5 rounded-lg border border-pink-200 card-note-input" rows="2">${card.note}</textarea>
+                `;
+                cardsWrapper.appendChild(cardRow);
+            });
+        }
+
+        function addFlipCardField() {
+            appConfig.flipCards.push({ emoji: "💖", title: "New Reason", note: "Enter your heartfelt reason here..." });
+            populateFormFields();
+        }
+
+        function removeFlipCardField(index) {
+            appConfig.flipCards.splice(index, 1);
+            populateFormFields();
+        }
+
+        // --- SAVE AND APPLY CONFIGURATION ---
+        function saveAndApplyConfig(e) {
+            e.preventDefault();
+
+            appConfig.loverName = document.getElementById('cfg-lover-name').value.trim() || "My Sweetheart";
+            appConfig.senderName = document.getElementById('cfg-sender-name').value.trim() || "Your Love";
+            appConfig.mainTitle = document.getElementById('cfg-title').value.trim() || "To My Favorite Person 💕";
+            appConfig.subtitleQuote = document.getElementById('cfg-quote').value.trim();
+            appConfig.songTitle = document.getElementById('cfg-song-title').value.trim() || "Romantic Tune";
+            appConfig.songArtist = document.getElementById('cfg-song-artist').value.trim() || "Special Artist";
+            appConfig.startDate = document.getElementById('cfg-start-date').value || appConfig.startDate;
+            appConfig.secretLetter = document.getElementById('cfg-letter-text').value;
+
+            // Handle Photo File / URL
+            const photoFileInput = document.getElementById('cfg-photo-file');
+            if (photoFileInput.files && photoFileInput.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(evt) {
+                    appConfig.photoUrl = evt.target.result;
+                    renderUI();
+                };
+                reader.readAsDataURL(photoFileInput.files[0]);
+            } else {
+                appConfig.photoUrl = document.getElementById('cfg-photo-url').value.trim() || appConfig.photoUrl;
+            }
+
+            // Handle Audio File / URL
+            const audioFileInput = document.getElementById('cfg-audio-file');
+            if (audioFileInput.files && audioFileInput.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(evt) {
+                    appConfig.audioUrl = evt.target.result;
+                    renderUI();
+                };
+                reader.readAsDataURL(audioFileInput.files[0]);
+            } else {
+                appConfig.audioUrl = document.getElementById('cfg-audio-url').value.trim() || appConfig.audioUrl;
+            }
+
+            // Collect Flip Cards
+            const cardRows = document.querySelectorAll('#cfg-cards-wrapper > div');
+            const newCards = [];
+            cardRows.forEach(row => {
+                const emoji = row.querySelector('.card-emoji-input').value.trim();
+                const title = row.querySelector('.card-title-input').value.trim();
+                const note = row.querySelector('.card-note-input').value.trim();
+                if (title || note) {
+                    newCards.push({ emoji, title, note });
+                }
+            });
+            if (newCards.length > 0) appConfig.flipCards = newCards;
+
+            renderUI();
+            toggleConfigDrawer();
+
+            // Trigger Happy Confetti Burst
+            confetti({
+                particleCount: 50,
+                spread: 70,
+                origin: { y: 0.5 }
+            });
+        }
+
+        // --- DRAWER TOGGLE ---
+        function toggleConfigDrawer() {
+            const drawer = document.getElementById('config-drawer');
+            const content = document.getElementById('drawer-content');
+            
+            if (drawer.classList.contains('hidden')) {
+                populateFormFields();
+                drawer.classList.remove('hidden');
+                setTimeout(() => {
+                    content.classList.remove('translate-x-full');
+                }, 10);
+            } else {
+                content.classList.add('translate-x-full');
+                setTimeout(() => {
+                    drawer.classList.add('hidden');
+                }, 300);
+            }
+        }
+
+        function loadPresetData() {
+            appConfig.loverName = "Angel 💖";
+            appConfig.senderName = "Forever Yours";
+            appConfig.mainTitle = "To My Favorite Person 💕";
+            appConfig.subtitleQuote = '"In a world full of standard moments, you are my favorite miracle."';
+            appConfig.songTitle = "Sweet Lofi Love Melody";
+            appConfig.songArtist = "Romantic Chill Vibe";
+            appConfig.photoUrl = "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80";
+            appConfig.audioUrl = "https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=lofi-study-112191.mp3";
+            populateFormFields();
+        }
+
+        function exportConfiguration() {
+            const jsonStr = JSON.stringify(appConfig, null, 2);
+            navigator.clipboard.writeText(jsonStr).then(() => {
+                alert("Configuration copied to clipboard as JSON state!");
+            }).catch(() => {
+                alert(jsonStr);
+            });
+        }
+
+        // --- AMBIENT FLOATING HEARTS ---
+        function createAmbientHearts() {
+            const container = document.getElementById('ambient-container');
+            const heartIcons = ['💖', '🌸', '✨', '💕', '💗', '🤍'];
+            for (let i = 0; i < 18; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart-bg';
+                heart.innerText = heartIcons[Math.floor(Math.random() * heartIcons.length)];
+                heart.style.left = `${Math.random() * 100}%`;
+                heart.style.animationDuration = `${6 + Math.random() * 8}s`;
+                heart.style.animationDelay = `${Math.random() * 5}s`;
+                heart.style.fontSize = `${14 + Math.random() * 20}px`;
+                container.appendChild(heart);
+            }
+        }
+
+        // --- AUDIO PLAYER LOGIC ---
+        const audio = document.getElementById('bg-audio');
+        const playBtn = document.getElementById('play-btn');
+        const progressBar = document.getElementById('progress-bar');
+        const currentTimeEl = document.getElementById('current-time');
+        const durationTimeEl = document.getElementById('duration-time');
+        const diskIcon = document.getElementById('disk-icon');
+
+        function toggleAudio() {
+            if (audio.paused) {
+                audio.play();
+                playBtn.innerHTML = '<i class="fa-solid fa-pause text-lg"></i>';
+                diskIcon.classList.add('animate-spin');
+                toggleVisualizer(true);
+            } else {
+                audio.pause();
+                playBtn.innerHTML = '<i class="fa-solid fa-play text-lg ml-0.5"></i>';
+                diskIcon.classList.remove('animate-spin');
+                toggleVisualizer(false);
+            }
+        }
+
+        function toggleVisualizer(isPlaying) {
+            const bars = document.querySelectorAll('.visualizer-bar');
+            bars.forEach(bar => {
+                if (isPlaying) bar.classList.add('audio-bar-playing');
+                else bar.classList.remove('audio-bar-playing');
+            });
+        }
+
+        function changeVolume(val) {
+            audio.volume = val;
+        }
+
+        audio.ontimeupdate = function() {
+            if (audio.duration) {
+                const pct = (audio.currentTime / audio.duration) * 100;
+                progressBar.style.width = `${pct}%`;
+                
+                const curMins = Math.floor(audio.currentTime / 60);
+                const curSecs = Math.floor(audio.currentTime % 60);
+                const durMins = Math.floor(audio.duration / 60);
+                const durSecs = Math.floor(audio.duration % 60);
+
+                currentTimeEl.innerText = `${curMins}:${curSecs < 10 ? '0' : ''}${curSecs}`;
+                durationTimeEl.innerText = `${durMins}:${durSecs < 10 ? '0' : ''}${durSecs}`;
+            }
+        };
+
+        function setAudioProgress(e) {
+            const width = e.currentTarget.clientWidth;
+            const clickX = e.offsetX;
+            if (audio.duration) {
+                audio.currentTime = (clickX / width) * audio.duration;
+            }
+        }
+
+        // --- TIME COUNTER LOGIC ---
+        function updateCounter() {
+            const start = new Date(appConfig.startDate);
+            const now = new Date();
+            const diffMs = Math.max(0, now - start);
+
+            const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diffMs / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diffMs / (1000 * 60)) % 60);
+            const seconds = Math.floor((diffMs / 1000) % 60);
+
+            document.getElementById('days-count').innerText = days;
+            document.getElementById('hours-count').innerText = hours;
+            document.getElementById('minutes-count').innerText = minutes;
+            document.getElementById('seconds-count').innerText = seconds;
+        }
+
+        setInterval(updateCounter, 1000);
+
+        // --- LOVE meter & HUG BURST ---
+        function sendLoveBurst() {
+            appConfig.hugCount++;
+            document.getElementById('hug-counter').innerText = appConfig.hugCount;
+
+            const scalar = 2;
+            const unicorn = confetti.shapeFromText({ text: '💖', scalar });
+
+            confetti({
+                shapes: [unicorn],
+                scalar,
+                particleCount: 25,
+                spread: 70,
+                origin: { y: 0.7 }
+            });
+        }
+
+        // --- ENVELOPE MODAL CONTROLS ---
+        function openEnvelopeModal() {
+            const modal = document.getElementById('envelope-modal');
+            const modalContent = document.getElementById('modal-content');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modalContent.classList.remove('scale-95', 'opacity-0');
+                modalContent.classList.add('scale-100', 'opacity-100');
+            }, 10);
+            triggerLoveRain();
+        }
+
+        function closeEnvelopeModal() {
+            const modal = document.getElementById('envelope-modal');
+            const modalContent = document.getElementById('modal-content');
+            modalContent.classList.remove('scale-100', 'opacity-100');
+            modalContent.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        function triggerLoveRain() {
+            const duration = 2 * 1000;
+            const end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 3,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#FFB6C1', '#FF69B4', '#FF1493']
+                });
+                confetti({
+                    particleCount: 3,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#FFB6C1', '#FF69B4', '#FF1493']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+
+        // --- INITIALIZATION ---
+        window.onload = function() {
+            createAmbientHearts();
+            renderUI();
+            updateCounter();
+        };
+    </script>
+</body>
+</html>
